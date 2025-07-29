@@ -104,14 +104,29 @@ class TelnetService:
             # Log authentication attempt
             self._log_authentication(client_ip, username, password)
             
-            # Always fail authentication
-            client_socket.send("Login incorrect\r\n".encode())
+            # Check credentials (accept admin:admin for honeypot)
+            if username == "admin" and password == "admin":
+                client_socket.send("Welcome to Ubuntu 20.04.3 LTS\r\n".encode())
+                client_socket.send("Last login: {} from {}\r\n".format(
+                    datetime.now().strftime('%a %b %d %H:%M:%S %Y'),
+                    client_ip
+                ).encode())
+                client_socket.send("admin@server:~$ ".encode())
+                
+                # Simple shell simulation
+                try:
+                    while True:
+                        data = client_socket.recv(1024).decode('utf-8', errors='ignore')
+                        if not data or 'exit' in data.lower():
+                            break
+                        client_socket.send("bash: {}: command not found\r\nadmin@server:~$ ".format(data.strip()).encode())
+                except:
+                    pass
+            else:
+                client_socket.send("Login incorrect\r\n".encode())
+                client_socket.send("login: ".encode())
+                time.sleep(2)
             
-            # Send login prompt again
-            client_socket.send("login: ".encode())
-            
-            # Wait a bit then close
-            time.sleep(2)
             client_socket.close()
         
         except Exception as e:

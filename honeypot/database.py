@@ -455,9 +455,22 @@ class HoneypotRepository:
                 func.count(ConnectionEvent.id).desc()
             ).limit(10).all()
             
+            # Convert service stats to individual counts
+            service_counts = dict(service_stats)
+            
+            # Count unique IPs
+            unique_ips = session.query(func.count(func.distinct(ConnectionEvent.source_ip))).filter(
+                ConnectionEvent.timestamp >= cutoff_time
+            ).scalar()
+            
             return {
                 "total_connections": total_connections,
-                "service_stats": dict(service_stats),
+                "unique_ips": unique_ips,
+                "ssh_attempts": service_counts.get("ssh", 0),
+                "ftp_attempts": service_counts.get("ftp", 0),
+                "telnet_attempts": service_counts.get("telnet", 0),
+                "http_attempts": service_counts.get("http", 0),
+                "service_stats": service_counts,
                 "top_source_ips": dict(top_ips),
                 "time_period_hours": hours
             }

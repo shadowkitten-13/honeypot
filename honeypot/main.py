@@ -241,9 +241,21 @@ async def root():
             
             .dashboard {
                 display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                grid-template-columns: 1fr 1fr 1fr;
+                grid-template-rows: auto auto;
                 gap: 30px;
                 margin-bottom: 50px;
+            }
+            
+            .left-column {
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .left-column .card {
+                flex: 1;
+                min-height: 200px;
             }
             
             .card {
@@ -369,6 +381,10 @@ async def root():
                     gap: 20px;
                 }
                 
+                .left-column {
+                    flex-direction: column;
+                }
+                
                 .stat-grid {
                     grid-template-columns: 1fr;
                 }
@@ -383,14 +399,25 @@ async def root():
             </div>
             
             <div class="dashboard">
-                <!-- System Status Card -->
-                <div class="card">
-                    <h2>
-                        <span class="status-indicator" id="system-status-indicator"></span>
-                        System Status
-                    </h2>
-                    <div id="system-status" class="loading">
-                        Loading system status...
+                <!-- Left Column: System Status and Weekly Overview -->
+                <div class="left-column">
+                    <!-- System Status Card -->
+                    <div class="card">
+                        <h2>
+                            <span class="status-indicator" id="system-status-indicator"></span>
+                            System Status
+                        </h2>
+                        <div id="system-status" class="loading">
+                            Loading system status...
+                        </div>
+                    </div>
+                    
+                    <!-- Weekly Overview Card -->
+                    <div class="card">
+                        <h2>Weekly Overview</h2>
+                        <div class="chart-container" id="weekly-chart">
+                            <div>Weekly activity chart will appear here</div>
+                        </div>
                     </div>
                 </div>
                 
@@ -422,14 +449,14 @@ async def root():
                             <div class="stat-number" id="ftp-attempts">-</div>
                             <div class="stat-label">FTP Attempts</div>
                         </div>
-                    </div>
-                </div>
-                
-                <!-- Weekly Overview Card -->
-                <div class="card">
-                    <h2>Weekly Overview</h2>
-                    <div class="chart-container" id="weekly-chart">
-                        <div>Weekly activity chart will appear here</div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="telnet-attempts">-</div>
+                            <div class="stat-label">TELNET Attempts</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="http-attempts">-</div>
+                            <div class="stat-label">HTTP Attempts</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -483,12 +510,16 @@ async def root():
                         document.getElementById('unique-ips').textContent = statsData.data.unique_ips || 0;
                         document.getElementById('ssh-attempts').textContent = statsData.data.ssh_attempts || 0;
                         document.getElementById('ftp-attempts').textContent = statsData.data.ftp_attempts || 0;
+                        document.getElementById('telnet-attempts').textContent = statsData.data.telnet_attempts || 0;
+                        document.getElementById('http-attempts').textContent = statsData.data.http_attempts || 0;
                     } else {
                         // Set default values if no data
                         document.getElementById('total-connections').textContent = '0';
                         document.getElementById('unique-ips').textContent = '0';
                         document.getElementById('ssh-attempts').textContent = '0';
                         document.getElementById('ftp-attempts').textContent = '0';
+                        document.getElementById('telnet-attempts').textContent = '0';
+                        document.getElementById('http-attempts').textContent = '0';
                     }
                     
                 } catch (error) {
