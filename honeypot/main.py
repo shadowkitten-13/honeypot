@@ -22,9 +22,9 @@ from .config import get_settings
 from .database import init_database, get_repository
 from .logger import get_structured_logger
 from .services.http import HTTPService
-from .services.ssh.ssh import SSHServer
-from .services.ftp import FTPService
+from .services.ssh import SSHServer
 from .services.telnet import TelnetService
+from .services.ftp import FTPService
 
 
 class HoneypotManager:
@@ -192,7 +192,7 @@ class StatisticsResponse(BaseModel):
 # API Routes
 @app.get("/", response_class=HTMLResponse)
 async def root():
-    """Root endpoint with Apple-like dashboard."""
+    """Root endpoint with dashboard."""
     return """
     <!DOCTYPE html>
     <html>
@@ -607,12 +607,13 @@ def main():
     print(f"Environment: {settings.environment}")
     print(f"Debug mode: {settings.debug}")
     print(f"Database: {settings.database.url}")
+    print(f"Database path: database/honeypot.db")
     
     # Start the FastAPI server
     uvicorn.run(
         "honeypot.main:app",
         host=settings.services.http_host,
-        port=8081,
+        port=8080,
         reload=settings.debug,
         log_level="info" if not settings.debug else "debug"
     )

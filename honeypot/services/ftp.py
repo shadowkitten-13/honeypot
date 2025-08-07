@@ -1,169 +1,229 @@
-"""
-FTP honeypot service with realistic server emulation.
-"""
+# FTP Service
 
-import asyncio
-import hashlib
-import os
-import random
 import socket
 import threading
-import time
+import uuid
 from datetime import datetime
-from typing import Any, Dict, Optional
-
-from ..alert import get_alert_manager
-from ..config import get_settings
+from typing import Dict, Any
+from ..logger import Logger
 from ..database import get_repository
-from ..logger import get_structured_logger
-from ..utils.deception import FakeFilesystem
-from ..utils.geoip import get_geoip_data
 
 
 class FTPService:
-    """FTP honeypot service."""
     
-    def __init__(self):
-        self.settings = get_settings()
-        self.logger = get_structured_logger("honeypot.ftp")
-        self.alert_manager = get_alert_manager()
-        self.repository = get_repository()
-        self.fake_fs = FakeFilesystem()
-        
+    def __init__(self, host: str = "0.0.0.0", port: int = 21):
+        self.host = host
+        self.port = port
+        self.logger = Logger("ftp_honeypot")
+        self.repository = None
         self.server_socket = None
         self.running = False
+        self.active_sessions = {}
+        
+        # Initialize database repository
+        try:
+            self.repository = get_repository()
+        except Exception as e:
+            self.logger.error(f"Failed to initialize database repository: {e}")
     
     def start(self):
-        """Start the FTP service."""
+        """Start the FTP honeypot server."""
         try:
+            # Create TCP socket
             self.server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             self.server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-            self.server_socket.bind((self.settings.services.ftp_host, self.settings.services.ftp_port))
+            
+            # Bind and listen
+            self.server_socket.bind((self.host, self.port))
             self.server_socket.listen(100)
             
             self.running = True
-            self.logger.info("FTP honeypot started",
-                           host=self.settings.services.ftp_host,
-                           port=self.settings.services.ftp_port)
+            self.logger.info(f"FTP honeypot started on {self.host}:{self.port}")
             
-            print(f"[FTP Honeypot] Listening on {self.settings.services.ftp_host}:{self.settings.services.ftp_port}")
-            
+            # Accept connections
             while self.running:
                 try:
                     client_socket, client_address = self.server_socket.accept()
                     client_thread = threading.Thread(
                         target=self._handle_client,
-                        args=(client_socket, client_address)
+                        args=(client_socket, client_address),
+                        daemon=True
                     )
-                    client_thread.daemon = True
                     client_thread.start()
-                
-                except KeyboardInterrupt:
-                    self.stop()
-                    break
                 except Exception as e:
-                    self.logger.error("Error accepting FTP connection", error=str(e))
-        
+                    if self.running:
+                        self.logger.error(f"Error accepting connection: {e}")
+            
         except Exception as e:
-            self.logger.error("Failed to start FTP server", error=str(e))
-            raise
+            self.logger.error(f"Failed to start FTP honeypot: {str(e)}")
+    
+    def stop(self):
+        """Stop the FTP honeypot server."""
+        self.running = False
+        if self.server_socket:
+            self.server_socket.close()
+        self.logger.info("FTP honeypot stopped")
     
     def _handle_client(self, client_socket: socket.socket, client_address: tuple):
-        """Handle FTP client connection."""
+        """Handle a single FTP client connection."""
+        session_id = str(uuid.uuid4())
+        client_ip = client_address[0]
+        
+        # Initialize session
+        self.active_sessions[session_id] = {
+            "client_ip": client_ip,
+            "username": None,
+            "authenticated": False,
+            "current_dir": "/",
+            "start_time": datetime.now()
+        }
+        
         try:
-            # Send welcome banner
-            client_socket.send(f"220 {self.settings.services.ftp_banner}\r\n".encode())
-            
             # Log connection
-            self._log_connection(client_address[0])
+            self.logger.connection_attempt(client_ip, session_id)
             
-            # Handle FTP commands
+            # Log to database
+            if self.repository:
+                try:
+                    self.repository.log_connection(
+                        source_ip=client_ip,
+                        service="ftp",
+                        port=self.port,
+                        session_id=session_id
+                    )
+                except Exception as e:
+                    self.logger.error(f"Failed to log connection: {e}")
+            
+            # Send welcome banner
+            self._send_response(client_socket, "220 FTP server ready.")
+            
+            # Command processing loop
             while self.running:
                 try:
                     data = client_socket.recv(1024).decode('utf-8', errors='ignore')
                     if not data:
                         break
                     
-                    command = data.strip().upper()
-                    self._handle_command(client_socket, command, client_address[0])
+                    command_line = data.strip()
+                    if command_line:
+                        self._handle_command(client_socket, command_line, session_id)
                 
                 except Exception as e:
-                    self.logger.error("FTP command handling error", error=str(e))
+                    self.logger.error(f"Command handling error: {e}")
                     break
         
         except Exception as e:
-            self.logger.error("FTP client handling error", error=str(e))
+            self.logger.error(f"Client handling error: {e}")
         
         finally:
+            # Cleanup
+            if session_id in self.active_sessions:
+                del self.active_sessions[session_id]
             try:
                 client_socket.close()
             except:
                 pass
     
-    def _handle_command(self, client_socket: socket.socket, command: str, client_ip: str):
-        """Handle FTP command."""
-        if command.startswith("USER"):
-            client_socket.send("331 Please specify the password.\r\n".encode())
-        elif command.startswith("PASS"):
-            client_socket.send("230 Login successful.\r\n".encode())
-        elif command.startswith("QUIT"):
-            client_socket.send("221 Goodbye.\r\n".encode())
-            client_socket.close()
-        elif command.startswith("LIST") or command.startswith("NLST"):
-            client_socket.send("150 Here comes the directory listing.\r\n".encode())
-            listing = self._generate_directory_listing()
-            client_socket.send(listing.encode())
-            client_socket.send("226 Directory send OK.\r\n".encode())
-        elif command.startswith("PWD"):
-            client_socket.send('257 "/" is the current directory.\r\n'.encode())
-        elif command.startswith("CWD"):
-            client_socket.send("250 Directory successfully changed.\r\n".encode())
-        elif command.startswith("TYPE"):
-            client_socket.send("200 Type set to I.\r\n".encode())
-        elif command.startswith("PASV"):
-            client_socket.send("227 Entering Passive Mode (127,0,0,1,123,45).\r\n".encode())
-        elif command.startswith("PORT"):
-            client_socket.send("200 PORT command successful.\r\n".encode())
-        else:
-            client_socket.send("500 Unknown command.\r\n".encode())
-    
-    def _log_connection(self, client_ip: str):
-        """Log FTP connection."""
-        geo_data = get_geoip_data(client_ip) if self.settings.monitoring.geoip_enabled else None
+    def _handle_command(self, client_socket: socket.socket, command_line: str, session_id: str):
+        """Handle FTP commands."""
+        session = self.active_sessions[session_id]
+        client_ip = session["client_ip"]
+        
+        # Parse command
+        parts = command_line.split(' ', 1)
+        command = parts[0].upper().strip()
+        argument = parts[1].strip() if len(parts) > 1 else ""
+        
+        # Log command
+        self.logger.command_execution(client_ip, command, session_id, argument=argument)
         
         # Log to database
-        self.repository.log_connection(
-            source_ip=client_ip,
-            service="ftp",
-            port=self.settings.services.ftp_port,
-            geolocation_data=geo_data
-        )
+        if self.repository:
+            try:
+                self.repository.log_connection(
+                    source_ip=client_ip,
+                    service="ftp",
+                    port=self.port,
+                    session_id=session_id,
+                    username=session.get("username"),
+                    command=command,
+                    data=argument
+                )
+            except Exception as e:
+                self.logger.error(f"Failed to log command: {e}")
         
-        # Send alert
-        # asyncio.create_task(
-        #     self.alert_manager.send_connection_alert(
-        #         source_ip=client_ip,
-        #         service="ftp",
-        #         port=self.settings.services.ftp_port
-        #     )
-        # )
-    
-    def _generate_directory_listing(self) -> str:
-        """Generate fake directory listing."""
-        files = [
-            "drwxr-xr-x 2 user user 4096 Jan 15 10:30 .",
-            "drwxr-xr-x 3 user user 4096 Jan 15 10:30 ..",
-            "-rw-r--r-- 1 user user 1234 Jan 15 10:30 README.txt",
-            "-rw-r--r-- 1 user user 5678 Jan 15 10:30 config.conf",
-            "drwxr-xr-x 2 user user 4096 Jan 15 10:30 public",
-            "drwxr-xr-x 2 user user 4096 Jan 15 10:30 private"
-        ]
-        return "\r\n".join(files) + "\r\n"
-    
-    def stop(self):
-        """Stop the FTP service."""
-        self.running = False
-        if self.server_socket:
-            self.server_socket.close()
+        # Handle commands
+        if command == "USER":
+            session["username"] = argument
+            self._send_response(client_socket, "331 Please specify the password.")
         
-        self.logger.info("FTP honeypot stopped")
+        elif command == "PASS":
+            session["authenticated"] = True
+            self.logger.authentication_attempt(client_ip, session["username"], argument, True)
+            self._send_response(client_socket, "230 Login successful.")
+        
+        elif command == "QUIT":
+            self._send_response(client_socket, "221 Goodbye.")
+            client_socket.close()
+        
+        elif command == "SYST":
+            self._send_response(client_socket, "215 UNIX Type: L8")
+        
+        elif command == "PWD":
+            self._send_response(client_socket, f'257 "{session["current_dir"]}" is the current directory.')
+        
+        elif command == "CWD":
+            session["current_dir"] = argument
+            self._send_response(client_socket, "250 Directory successfully changed.")
+        
+        elif command == "LIST":
+            # Send directory listing directly on control connection
+            self._send_response(client_socket, "150 Here comes the directory listing.")
+            listing = "drwxr-xr-x 2 user user 4096 Jan 15 10:30 .\r\n"
+            listing += "drwxr-xr-x 2 user user 4096 Jan 15 10:30 ..\r\n"
+            listing += "-rw-r--r-- 1 user user 1024 Jan 15 10:30 readme.txt\r\n"
+            listing += "-rw-r--r-- 1 user user 2048 Jan 15 10:35 config.txt\r\n"
+            listing += "drwxr-xr-x 2 user user 4096 Jan 15 10:40 documents\r\n"
+            client_socket.send(listing.encode())
+            self._send_response(client_socket, "226 Directory send OK.")
+        
+        elif command == "NLST":
+            # Send name list directly on control connection
+            self._send_response(client_socket, "150 Here comes the directory listing.")
+            listing = ".\r\n..\r\nreadme.txt\r\nconfig.txt\r\ndocuments\r\n"
+            client_socket.send(listing.encode())
+            self._send_response(client_socket, "226 Directory send OK.")
+        
+        elif command == "TYPE":
+            if argument in ["I", "A"]:  # I=Binary, A=ASCII
+                self._send_response(client_socket, f"200 Type set to {argument}.")
+            elif argument == "L":  # Local byte size
+                self._send_response(client_socket, "200 Type set to L8.")
+            else:
+                self._send_response(client_socket, "504 Command not implemented for that parameter.")
+        
+        elif command == "PASV":
+            # Simulate passive mode response (fake IP and port)
+            self._send_response(client_socket, "227 Entering Passive Mode (127,0,0,1,123,45).")
+        
+        elif command == "NOOP":
+            self._send_response(client_socket, "200 OK")
+        
+        else:
+            self._send_response(client_socket, "500 Unknown command.")
+    
+    def _send_response(self, client_socket: socket.socket, message: str):
+        """Send response to client."""
+        try:
+            client_socket.send(f"{message}\r\n".encode())
+        except Exception as e:
+            self.logger.error(f"Failed to send response: {e}")
+    
+    def get_status(self) -> Dict[str, Any]:
+        """Get FTP service status."""
+        return {
+            "running": self.running,
+            "host": self.host,
+            "port": self.port,
+            "connections": len(self.active_sessions)
+        } 
