@@ -106,8 +106,7 @@ malware-boys-pentesting/
 │   ├── database.py          # Database operations
 │   ├── logger.py            # Logging system
 │   ├── alert.py             # Alert management
-│   ├── static/
-│   │   └── dashboard.html   # Dashboard HTML template
+│   ├── dashboard.py         # Dashboard HTML template
 │   └── services/
 │       ├── http.py          # HTTP service placeholder
 │       ├── ftp.py           # FTP honeypot service

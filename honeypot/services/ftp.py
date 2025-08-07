@@ -1,5 +1,4 @@
 # FTP Service
-
 import socket
 import threading
 import uuid
@@ -12,13 +11,13 @@ from ..database import get_repository
 class FTPService:
     
     def __init__(self, host: str = "0.0.0.0", port: int = 21):
-        self.host = host
-        self.port = port
-        self.logger = Logger("ftp_honeypot")
-        self.repository = None
-        self.server_socket = None
+        self.host = host    # Listen on all interfaces
+        self.port = port    # Default port 21
+        self.logger = Logger("ftp_honeypot") # Structured logging
+        self.repository = None  # Database repository
+        self.server_socket = None  
         self.running = False
-        self.active_sessions = {}
+        self.active_sessions = {} # Track connected clients
         
         # Initialize database repository
         try:

@@ -1,37 +1,54 @@
-{"timestamp": "2025-08-07T00:25:19.101978", "level": "INFO", "logger": "honeypot.main", "message": "Stopping honeypot system"}
-{"timestamp": "2025-08-07T00:25:19.102491", "level": "INFO", "logger": "honeypot.main", "message": "Stopped ssh service"}
-{"timestamp": "2025-08-07T00:25:19.102766", "level": "INFO", "logger": "honeypot.main", "message": "Stopped http service"}
-{"timestamp": "2025-08-07T00:25:19.103040", "level": "INFO", "logger": "ftp_honeypot", "message": "FTP honeypot stopped"}
-{"timestamp": "2025-08-07T00:25:19.103217", "level": "INFO", "logger": "honeypot.main", "message": "Stopped ftp service"}
-{"timestamp": "2025-08-07T00:25:19.103371", "level": "INFO", "logger": "honeypot.main", "message": "Stopped telnet service"}
-{"timestamp": "2025-08-07T00:25:24.103823", "level": "INFO", "logger": "honeypot.main", "message": "Honeypot system stopped"}
-{"timestamp": "2025-08-07T00:25:40.417121", "level": "INFO", "logger": "honeypot.main", "message": "Starting honeypot system"}
-{"timestamp": "2025-08-07T00:25:40.419228", "level": "INFO", "logger": "honeypot.main", "message": "Started ssh service"}
-{"timestamp": "2025-08-07T00:25:40.419886", "level": "INFO", "logger": "honeypot.main", "message": "Started http service"}
-{"timestamp": "2025-08-07T00:25:40.420328", "level": "INFO", "logger": "honeypot.main", "message": "Started ftp service"}
-{"timestamp": "2025-08-07T00:25:40.420782", "level": "INFO", "logger": "honeypot.main", "message": "Started telnet service"}
-{"timestamp": "2025-08-07T00:25:40.420974", "level": "INFO", "logger": "honeypot.main", "message": "Honeypot system started successfully"}
-{"timestamp": "2025-08-07T00:25:40.419151", "level": "INFO", "logger": "ssh_service", "message": "SSH service placeholder started on 0.0.0.0:22"}
-{"timestamp": "2025-08-07T00:25:40.419736", "level": "INFO", "logger": "http_service", "message": "HTTP service placeholder started on 0.0.0.0:80"}
-{"timestamp": "2025-08-07T00:25:40.420478", "level": "INFO", "logger": "ftp_honeypot", "message": "FTP honeypot started on 0.0.0.0:21"}
-{"timestamp": "2025-08-07T00:25:40.420715", "level": "INFO", "logger": "telnet_service", "message": "Telnet service placeholder started on 0.0.0.0:23"}
-{"timestamp": "2025-08-07T00:26:54.196585", "level": "INFO", "logger": "honeypot.main", "message": "Stopping honeypot system"}
-{"timestamp": "2025-08-07T00:26:54.197279", "level": "INFO", "logger": "ssh_service", "message": "SSH service placeholder stopped"}
-{"timestamp": "2025-08-07T00:26:54.197604", "level": "INFO", "logger": "honeypot.main", "message": "Stopped ssh service"}
-{"timestamp": "2025-08-07T00:26:54.197859", "level": "INFO", "logger": "http_service", "message": "HTTP service placeholder stopped"}
-{"timestamp": "2025-08-07T00:26:54.198083", "level": "INFO", "logger": "honeypot.main", "message": "Stopped http service"}
-{"timestamp": "2025-08-07T00:26:54.198292", "level": "INFO", "logger": "ftp_honeypot", "message": "FTP honeypot stopped"}
-{"timestamp": "2025-08-07T00:26:54.198579", "level": "INFO", "logger": "honeypot.main", "message": "Stopped ftp service"}
-{"timestamp": "2025-08-07T00:26:54.198746", "level": "INFO", "logger": "telnet_service", "message": "Telnet service placeholder stopped"}
-{"timestamp": "2025-08-07T00:26:54.198909", "level": "INFO", "logger": "honeypot.main", "message": "Stopped telnet service"}
-{"timestamp": "2025-08-07T00:26:54.199112", "level": "INFO", "logger": "honeypot.main", "message": "Honeypot system stopped"}
-{"timestamp": "2025-08-07T00:27:01.020545", "level": "INFO", "logger": "honeypot.main", "message": "Starting honeypot system"}
-{"timestamp": "2025-08-07T00:27:01.021934", "level": "INFO", "logger": "honeypot.main", "message": "Started ssh service"}
-{"timestamp": "2025-08-07T00:27:01.022324", "level": "INFO", "logger": "honeypot.main", "message": "Started http service"}
-{"timestamp": "2025-08-07T00:27:01.022868", "level": "INFO", "logger": "honeypot.main", "message": "Started ftp service"}
-{"timestamp": "2025-08-07T00:27:01.023358", "level": "INFO", "logger": "honeypot.main", "message": "Started telnet service"}
-{"timestamp": "2025-08-07T00:27:01.023591", "level": "INFO", "logger": "honeypot.main", "message": "Honeypot system started successfully"}
-{"timestamp": "2025-08-07T00:27:01.021877", "level": "INFO", "logger": "ssh_service", "message": "SSH service placeholder started on 0.0.0.0:22"}
-{"timestamp": "2025-08-07T00:27:01.022955", "level": "INFO", "logger": "ftp_honeypot", "message": "FTP honeypot started on 0.0.0.0:21"}
-{"timestamp": "2025-08-07T00:27:01.022254", "level": "INFO", "logger": "http_service", "message": "HTTP service placeholder started on 0.0.0.0:80"}
-{"timestamp": "2025-08-07T00:27:01.023293", "level": "INFO", "logger": "telnet_service", "message": "Telnet service placeholder started on 0.0.0.0:23"}
+{"timestamp": "2025-08-07T01:21:37.530243", "level": "INFO", "logger": "honeypot.main", "message": "Stopping honeypot system"}
+{"timestamp": "2025-08-07T01:21:37.530627", "level": "INFO", "logger": "ssh_service", "message": "SSH service placeholder stopped"}
+{"timestamp": "2025-08-07T01:21:37.530814", "level": "INFO", "logger": "honeypot.main", "message": "Stopped ssh service"}
+{"timestamp": "2025-08-07T01:21:37.530993", "level": "INFO", "logger": "http_service", "message": "HTTP service placeholder stopped"}
+{"timestamp": "2025-08-07T01:21:37.531156", "level": "INFO", "logger": "honeypot.main", "message": "Stopped http service"}
+{"timestamp": "2025-08-07T01:21:37.531297", "level": "INFO", "logger": "ftp_honeypot", "message": "FTP honeypot stopped"}
+{"timestamp": "2025-08-07T01:21:37.531443", "level": "INFO", "logger": "honeypot.main", "message": "Stopped ftp service"}
+{"timestamp": "2025-08-07T01:21:37.531600", "level": "INFO", "logger": "telnet_service", "message": "Telnet service placeholder stopped"}
+{"timestamp": "2025-08-07T01:21:37.531743", "level": "INFO", "logger": "honeypot.main", "message": "Stopped telnet service"}
+{"timestamp": "2025-08-07T01:21:44.070302", "level": "INFO", "logger": "honeypot.main", "message": "Honeypot system stopped"}
+{"timestamp": "2025-08-07T01:22:16.488028", "level": "INFO", "logger": "honeypot.main", "message": "Starting honeypot system"}
+{"timestamp": "2025-08-07T01:22:16.489715", "level": "INFO", "logger": "honeypot.main", "message": "Started ssh service"}
+{"timestamp": "2025-08-07T01:22:16.490108", "level": "INFO", "logger": "honeypot.main", "message": "Started http service"}
+{"timestamp": "2025-08-07T01:22:16.490522", "level": "INFO", "logger": "honeypot.main", "message": "Started ftp service"}
+{"timestamp": "2025-08-07T01:22:16.490974", "level": "INFO", "logger": "honeypot.main", "message": "Started telnet service"}
+{"timestamp": "2025-08-07T01:22:16.491400", "level": "INFO", "logger": "honeypot.main", "message": "Honeypot system started successfully"}
+{"timestamp": "2025-08-07T01:22:16.489621", "level": "INFO", "logger": "ssh_service", "message": "SSH service placeholder started on 0.0.0.0:22"}
+{"timestamp": "2025-08-07T01:22:16.490039", "level": "INFO", "logger": "http_service", "message": "HTTP service placeholder started on 0.0.0.0:80"}
+{"timestamp": "2025-08-07T01:22:16.490895", "level": "INFO", "logger": "telnet_service", "message": "Telnet service placeholder started on 0.0.0.0:23"}
+{"timestamp": "2025-08-07T01:22:16.490624", "level": "INFO", "logger": "ftp_honeypot", "message": "FTP honeypot started on 0.0.0.0:21"}
+{"timestamp": "2025-08-07T01:24:54.483472", "level": "INFO", "logger": "honeypot.main", "message": "Stopping honeypot system"}
+{"timestamp": "2025-08-07T01:24:54.483944", "level": "INFO", "logger": "ssh_service", "message": "SSH service placeholder stopped"}
+{"timestamp": "2025-08-07T01:24:54.484161", "level": "INFO", "logger": "honeypot.main", "message": "Stopped ssh service"}
+{"timestamp": "2025-08-07T01:24:54.484324", "level": "INFO", "logger": "http_service", "message": "HTTP service placeholder stopped"}
+{"timestamp": "2025-08-07T01:24:54.484877", "level": "INFO", "logger": "honeypot.main", "message": "Stopped http service"}
+{"timestamp": "2025-08-07T01:24:54.485182", "level": "INFO", "logger": "ftp_honeypot", "message": "FTP honeypot stopped"}
+{"timestamp": "2025-08-07T01:24:54.485353", "level": "INFO", "logger": "honeypot.main", "message": "Stopped ftp service"}
+{"timestamp": "2025-08-07T01:24:54.485529", "level": "INFO", "logger": "telnet_service", "message": "Telnet service placeholder stopped"}
+{"timestamp": "2025-08-07T01:24:54.485676", "level": "INFO", "logger": "honeypot.main", "message": "Stopped telnet service"}
+{"timestamp": "2025-08-07T01:24:59.485957", "level": "INFO", "logger": "honeypot.main", "message": "Honeypot system stopped"}
+{"timestamp": "2025-08-07T01:25:21.114487", "level": "INFO", "logger": "honeypot.main", "message": "Starting honeypot system"}
+{"timestamp": "2025-08-07T01:25:21.116658", "level": "INFO", "logger": "honeypot.main", "message": "Started ssh service"}
+{"timestamp": "2025-08-07T01:25:21.117057", "level": "INFO", "logger": "honeypot.main", "message": "Started http service"}
+{"timestamp": "2025-08-07T01:25:21.117545", "level": "INFO", "logger": "honeypot.main", "message": "Started ftp service"}
+{"timestamp": "2025-08-07T01:25:21.117955", "level": "INFO", "logger": "honeypot.main", "message": "Started telnet service"}
+{"timestamp": "2025-08-07T01:25:21.118147", "level": "INFO", "logger": "honeypot.main", "message": "Honeypot system started successfully"}
+{"timestamp": "2025-08-07T01:25:21.116590", "level": "INFO", "logger": "ssh_service", "message": "SSH service placeholder started on 0.0.0.0:22"}
+{"timestamp": "2025-08-07T01:25:21.117883", "level": "INFO", "logger": "telnet_service", "message": "Telnet service placeholder started on 0.0.0.0:23"}
+{"timestamp": "2025-08-07T01:25:21.116970", "level": "INFO", "logger": "http_service", "message": "HTTP service placeholder started on 0.0.0.0:80"}
+{"timestamp": "2025-08-07T01:25:21.117638", "level": "INFO", "logger": "ftp_honeypot", "message": "FTP honeypot started on 0.0.0.0:21"}
+{"timestamp": "2025-08-07T01:25:36.780006", "level": "INFO", "logger": "ftp_honeypot", "message": "Connection attempt", "event_type": "connection_attempt", "source_ip": "172.19.0.1", "session_id": "b65b576f-3522-4da0-83b2-818de96c7e9d"}
+{"timestamp": "2025-08-07T01:25:42.055092", "level": "INFO", "logger": "ftp_honeypot", "message": "Command executed", "event_type": "command_execution", "source_ip": "172.19.0.1", "command": "AUTH", "session_id": "b65b576f-3522-4da0-83b2-818de96c7e9d", "argument": "TLS"}
+{"timestamp": "2025-08-07T01:25:42.058511", "level": "INFO", "logger": "ftp_honeypot", "message": "Command executed", "event_type": "command_execution", "source_ip": "172.19.0.1", "command": "AUTH", "session_id": "b65b576f-3522-4da0-83b2-818de96c7e9d", "argument": "SSL"}
+{"timestamp": "2025-08-07T01:25:42.062328", "level": "INFO", "logger": "ftp_honeypot", "message": "Command executed", "event_type": "command_execution", "source_ip": "172.19.0.1", "command": "USER", "session_id": "b65b576f-3522-4da0-83b2-818de96c7e9d", "argument": "admin"}
+{"timestamp": "2025-08-07T01:25:45.195012", "level": "INFO", "logger": "ftp_honeypot", "message": "Command executed", "event_type": "command_execution", "source_ip": "172.19.0.1", "command": "PASS", "session_id": "b65b576f-3522-4da0-83b2-818de96c7e9d", "argument": "1993"}
+{"timestamp": "2025-08-07T01:25:45.199829", "level": "INFO", "logger": "ftp_honeypot", "message": "Authentication attempt", "event_type": "authentication_attempt", "source_ip": "172.19.0.1", "username": "admin", "password": "1993", "success": true}
+{"timestamp": "2025-08-07T01:25:45.200551", "level": "INFO", "logger": "ftp_honeypot", "message": "Command executed", "event_type": "command_execution", "source_ip": "172.19.0.1", "command": "SYST", "session_id": "b65b576f-3522-4da0-83b2-818de96c7e9d", "argument": ""}
+{"timestamp": "2025-08-07T01:28:54.189512", "level": "INFO", "logger": "ftp_honeypot", "message": "Connection attempt", "event_type": "connection_attempt", "source_ip": "172.19.0.1", "session_id": "a0c45198-1a8f-4fb4-b223-1b656a2f86d7"}
+{"timestamp": "2025-08-07T01:28:58.128480", "level": "INFO", "logger": "ftp_honeypot", "message": "Command executed", "event_type": "command_execution", "source_ip": "172.19.0.1", "command": "AUTH", "session_id": "a0c45198-1a8f-4fb4-b223-1b656a2f86d7", "argument": "TLS"}
+{"timestamp": "2025-08-07T01:28:58.131348", "level": "INFO", "logger": "ftp_honeypot", "message": "Command executed", "event_type": "command_execution", "source_ip": "172.19.0.1", "command": "AUTH", "session_id": "a0c45198-1a8f-4fb4-b223-1b656a2f86d7", "argument": "SSL"}
+{"timestamp": "2025-08-07T01:28:58.134021", "level": "INFO", "logger": "ftp_honeypot", "message": "Command executed", "event_type": "command_execution", "source_ip": "172.19.0.1", "command": "USER", "session_id": "a0c45198-1a8f-4fb4-b223-1b656a2f86d7", "argument": "anon"}
+{"timestamp": "2025-08-07T01:29:06.384158", "level": "INFO", "logger": "ftp_honeypot", "message": "Command executed", "event_type": "command_execution", "source_ip": "172.19.0.1", "command": "PASS", "session_id": "a0c45198-1a8f-4fb4-b223-1b656a2f86d7", "argument": "anon"}
+{"timestamp": "2025-08-07T01:29:06.387841", "level": "INFO", "logger": "ftp_honeypot", "message": "Authentication attempt", "event_type": "authentication_attempt", "source_ip": "172.19.0.1", "username": "anon", "password": "anon", "success": true}
+{"timestamp": "2025-08-07T01:29:06.388547", "level": "INFO", "logger": "ftp_honeypot", "message": "Command executed", "event_type": "command_execution", "source_ip": "172.19.0.1", "command": "SYST", "session_id": "a0c45198-1a8f-4fb4-b223-1b656a2f86d7", "argument": ""}
