@@ -1,55 +1,4 @@
-# 🐍 Multi-Service Honeypot System
-
-A production-ready educational honeypot system for cybersecurity learning and threat monitoring.
-
-## 🏗️ Architecture
-
-### Services
-- **HTTP Service**: Web server on port 8083 (external)
-- **FTP Service**: File transfer protocol on port 2121 (external)
-- **SSH Service**: Secure shell placeholder on port 2222 (external)
-- **Telnet Service**: Telnet placeholder on port 2323 (external)
-- **Dashboard**: Web interface on port 8081 (external)
-
-### Components
-- **FastAPI Dashboard**: Real-time monitoring interface
-- **SQLite Database**: Connection and activity logging
-- **JSON Logging**: Structured logging for analysis
-- **Docker Containerization**: Easy deployment and isolation
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Docker and Docker Compose
-- WSL (for Windows users)
-
-### Installation
-```bash
-# Clone the repository
-git clone <repository-url>
-cd malware-boys-pentesting
-
-# Start the honeypot system
-docker-compose up --build -d
-
-# Verify it's running
-docker ps
-```
-
-### Access Points
-- **Dashboard**: http://localhost:8081
-- **FTP Service**: localhost:2121
-- **HTTP Service**: http://localhost:8083
-- **SSH Service**: localhost:2222
-- **Telnet Service**: localhost:2323
-
-## 🧪 Testing
-
-### FTP Service Test
-```bash
-# Run the automated test script
-python test_ftp.py
-```
+# Multi-Service Honeypot System
 
 ### Manual FTP Testing
 ```bash
@@ -73,30 +22,7 @@ QUIT
 3. Check that FTP attempts appear in statistics
 4. Monitor real-time updates
 
-## 📊 Features
-
-### FTP Honeypot
-- ✅ Accepts any username/password combination
-- ✅ Simulates realistic FTP server responses
-- ✅ Logs all connections and commands
-- ✅ Supports basic FTP commands (USER, PASS, LIST, PWD, CWD, etc.)
-- ✅ Session management with unique IDs
-
-### Dashboard
-- ✅ Real-time service status monitoring
-- ✅ Connection statistics and analytics
-- ✅ Beautiful Apple-style UI design
-- ✅ Auto-refreshing data every 10 seconds
-- ✅ Responsive design for all devices
-
-### Logging & Database
-- ✅ Structured JSON logging
-- ✅ SQLite database for persistence
-- ✅ Connection attempt tracking
-- ✅ Command execution logging
-- ✅ Authentication attempt monitoring
-
-## 📁 File Structure
+## File Structure
 
 ```
 malware-boys-pentesting/
@@ -145,7 +71,7 @@ ports:
   - "8083:80"    # HTTP service
 ```
 
-## 📝 Logging
+## Logging
 
 ### Log Files
 - **Application Logs**: `logs/honeypot.log`
@@ -164,65 +90,9 @@ ports:
 }
 ```
 
-## 🐛 Troubleshooting
-
-### Common Issues
-
-#### Container Not Starting
-```bash
-# Check container status
-docker ps -a
-
-# View logs
-docker logs honeypotting
-
-# Restart with rebuild
-docker-compose down
-docker-compose up --build -d
-```
-
-#### FTP Connection Issues
-```bash
-# Verify port is listening
-netstat -tlnp | grep 2121
-
-# Test connection
-telnet localhost 2121
-```
-
-#### Dashboard Not Accessible
-```bash
-# Check if container is running
-docker ps
-
-# Verify API endpoints
-curl http://localhost:8081/api/health
-```
-
-## 🔒 Security Notes
-
 - **Educational Purpose**: This honeypot is designed for learning and defensive monitoring
 - **No Real Files**: All file operations are simulated
 - **Accept All Credentials**: FTP accepts any username/password for monitoring
 - **Logging**: All activity is logged for analysis
 - **Isolation**: Runs in Docker container for security
 
-## 📚 Documentation
-
-- **[API Documentation](http://localhost:8081/docs)**: FastAPI auto-generated docs (when running)
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-This project is for educational purposes only. Use responsibly and in accordance with applicable laws.
-
----
-
-**Happy Honeypotting! 🚀** 
