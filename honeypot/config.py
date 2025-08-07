@@ -1,6 +1,4 @@
-"""
-Configuration management for the honeypot system.
-"""
+# Configuration file
 
 import os
 from dataclasses import dataclass, field

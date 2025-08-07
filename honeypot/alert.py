@@ -1,6 +1,4 @@
-"""
-Simple alert management for the honeypot system.
-"""
+# Simple Alert Manager
 
 import json
 from datetime import datetime
