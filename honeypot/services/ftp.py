@@ -44,7 +44,6 @@ class FTPService:
         self.file_counter = 0       # For generating unique file IDs
     
     def _init_fake_filesystem(self):
-        """Initialize a realistic fake filesystem with corporate-style files."""
         self.fake_filesystem = {
             "/": {
                 "type": "directory",
@@ -118,19 +117,19 @@ class FTPService:
         }
     
     def _get_welcome_banner(self) -> str:
-        """Get a realistic corporate-style welcome banner."""
+
         banners = [
-            "220-FileZilla Server 1.6.0\r\n220-Welcome to Corporate FTP Server\r\n220-Please login with USER and PASS.\r\n220 ",
-            "220-ProFTPD 1.3.6e Server (Corporate FTP) [::ffff:127.0.0.1]\r\n220-Welcome to the corporate file server\r\n220-Please authenticate to continue\r\n220 ",
-            "220-vsFTPd 3.0.3 (Corporate File Server)\r\n220-Welcome to the secure file transfer service\r\n220-Login required for access\r\n220 "
+            "220-FileZilla Server 1.6.0\r\n220-Welcome to MalwareBoyz FTP Server\r\n220-Please login with USER and PASS.\r\n220 ",
+            "220-ProFTPD 1.3.6e Server (MalwareBoyz FTP) [::ffff:127.0.0.1]\r\n220-Welcome to the MalwareBoyz file server\r\n220-Please authenticate to continue\r\n220 ",
+            "220-vsFTPd 3.0.3 (MalwareBoyz File Server)\r\n220-Welcome to the secure file transfer service\r\n220-Login required for access\r\n220 "
         ]
         return random.choice(banners)
     
     def _get_login_success_message(self, username: str) -> str:
         """Get a realistic login success message."""
         messages = [
-            f"230-Welcome {username}!\r\n230-You have successfully logged in to the corporate FTP server.\r\n230-Your session will be logged for security purposes.\r\n230 ",
-            f"230-Login successful for user: {username}\r\n230-Access granted to corporate file repository\r\n230-All activities are monitored and logged\r\n230 ",
+            f"230-Welcome {username}!\r\n230-You have successfully logged in to the FTP server.\r\n230-Your session will be logged for security purposes.\r\n230 ",
+            f"230-Login successful for user: {username}\r\n230-Access granted to file repository\r\n230-All activities are monitored and logged\r\n230 ",
             f"230-User {username} authenticated successfully\r\n230-Welcome to the secure file transfer system\r\n230-Please be aware that all transfers are logged\r\n230 "
         ]
         return random.choice(messages)
@@ -315,8 +314,8 @@ class FTPService:
     
     def _generate_fake_readme_file(self, size: int) -> str:
         """Generate fake readme file content."""
-        content = "# Corporate FTP Server\n\n"
-        content += "Welcome to the corporate file transfer server.\n\n"
+        content = "# MalwareBoyz FTP Server\n\n"
+        content += "Welcome to the MalwareBoyz file transfer server.\n\n"
         content += "## Directory Structure\n"
         content += "- /backup: System backups and archives\n"
         content += "- /private: Administrative files\n"
@@ -445,10 +444,10 @@ class FTPService:
         content = "<!DOCTYPE html>\n"
         content += "<html>\n"
         content += "<head>\n"
-        content += "    <title>Corporate FTP Server</title>\n"
+        content += "    <title>MalwareBoyz FTP Server</title>\n"
         content += "</head>\n"
         content += "<body>\n"
-        content += "    <h1>Welcome to Corporate FTP</h1>\n"
+        content += "    <h1>Welcome to MalwareBoyz FTP</h1>\n"
         content += "    <p>This is the main page for file transfers.</p>\n"
         content += "    <ul>\n"
         content += "        <li><a href='/backup'>Backup Files</a></li>\n"
